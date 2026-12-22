@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a"><title>Expiry Tracker — Free, No Caps</title><link rel="manifest" href="./manifest.json">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#059669;--warn:#d97706;--danger:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#020617;--card:#0f172a;--text:#f1f5f9;--muted:#94a3b8;--line:#1e293b}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:30rem;margin:auto;padding:1.5rem 1rem 5rem;display:flex;flex-direction:column;gap:1rem}
+h1{font-size:1.3rem;margin:0}.tag{color:var(--muted);font-size:.8rem;margin:.2rem 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:block;margin-bottom:.3rem}
+input,select{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.75rem;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;gap:.6rem}.row>*{flex:1}button{min-height:44px;border:0;border-radius:.75rem;font-weight:700;cursor:pointer;padding:.6rem 1rem;font:inherit}
+.primary{background:var(--accent);color:#fff;width:100%}.ghost{background:var(--line);color:var(--text)}.small{min-height:38px;padding:.4rem .7rem;font-size:.8rem}
+.seg{display:flex;gap:.5rem}.seg button{flex:1;background:var(--line);color:var(--text)}.seg button.on{background:var(--accent);color:#fff}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:.85rem;padding:.8rem;display:flex;justify-content:space-between;gap:.7rem}
+.item.soon{border-left-color:var(--warn)}.item.expired{border-left-color:var(--danger)}
+.meta{color:var(--muted);font-size:.8rem}.badge{font-weight:800;font-size:.75rem;text-transform:uppercase}.expired .badge{color:var(--danger)}.soon .badge{color:var(--warn)}
+.actions{display:flex;flex-direction:column;gap:.4rem}.empty{color:var(--muted);text-align:center;padding:1rem}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.stat{background:var(--card);border:1px solid var(--line);border-radius:.85rem;padding:.7rem;text-align:center}.stat b{font-size:1.2rem;display:block}.stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase}
+</style></head><body><div class="wrap">
+<header><h1>Expiry Tracker</h1><p class="tag">The expiry dates Square won't track. Free, unlimited, no account, works offline — your data stays on this phone.</p></header>
+<section class="stats"><div class="stat"><b id="sExpired">0</b><span>Expired</span></div><div class="stat"><b id="sSoon">0</b><span>≤ 7 days</span></div><div class="stat"><b id="sMonth">0</b><span>≤ 30 days</span></div></section>
+<section class="card">
+<div><label>Product</label><input id="name" placeholder="e.g. Gluten-free bread"></div>
+<div class="row"><div><label>Expiry date</label><input id="expiry" type="date"></div><div><label>Quantity</label><input id="qty" type="number" min="0" step="any" value="1"></div></div>
+<div class="row"><div><label>Lot / batch (optional)</label><input id="lot" placeholder="Lot #"></div><div><label>Location (optional)</label><input id="loc" placeholder="Shelf, cooler…"></div></div>
+<button class="primary" id="add">Add item</button>
+</section>
+<div class="seg" id="filters"><button data-f="all" class="on">All</button><button data-f="expired">Expired</button><button data-f="7">7 days</button><button data-f="30">30 days</button></div>
+<ul id="list"></ul><p class="empty hidden" id="empty">Nothing here yet. Add your first dated item above.</p>
+<section class="card"><strong>Your data, no hostage pricing</strong><span class="meta">Export everything anytime. Nothing leaves this device.</span>
+<div class="row"><button class="ghost" id="csv">Export CSV</button><button class="ghost" id="share">Share list</button></div></section>
+</div><script src="./app.js"></script></body></html>

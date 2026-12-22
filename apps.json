@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "pool-route-chemical-log",
+    "name": "Pool Route & Chemical Log",
+    "category": "pool service",
+    "tagline": "Route stops, chemical readings, out-of-range flags",
+    "replaces": "Pool service route software subscriptions"
+  },
+  {
+    "slug": "solo-trades-job-book",
+    "name": "Solo Trades Job Book",
+    "category": "trades",
+    "tagline": "Clients, schedule, quotes and jobs in one book",
+    "replaces": "Jobber / Housecall Pro for solo operators"
+  },
+  {
+    "slug": "expiry-tracker",
+    "name": "Expiry Tracker",
+    "category": "inventory",
+    "tagline": "Expiry and lot tracking Square sellers asked for",
+    "replaces": "Square (no expiry/lot tracking on any plan)"
+  },
+  {
+    "slug": "invoice-maker",
+    "name": "Invoice Maker",
+    "category": "invoicing",
+    "tagline": "Unlimited invoices, no subscription, no caps",
+    "replaces": "Invoice Simple / FreshBooks caps"
+  }
+]

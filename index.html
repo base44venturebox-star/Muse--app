@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentureBox Apps</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.5}a{display:block;margin:.75rem 0;font-size:1.1rem}</style></head>
+<body><h1>VentureBox Apps</h1><p>Free tools, no subscription.</p><div id="apps"></div>
+<script>fetch('./apps.json').then(r=>r.json()).then(apps=>{document.getElementById('apps').innerHTML=apps.map(a=>`<a href="./${a.slug}/">${a.name}</a><small>${a.tagline}</small>`).join('')})</script>
+</body></html>
